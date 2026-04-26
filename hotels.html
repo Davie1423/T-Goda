@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>T-Goda | Hotels</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./hotels.css" />
+  </head>
+  <body>
+    <div class="hotels-page">
+      <header class="topbar">
+        <div class="topbar__inner">
+          <a class="brand" href="./index.html">T-Goda</a>
+
+          <nav class="nav" aria-label="Primary">
+            <a class="nav__link nav__link--active" href="./hotels.html">Hotels</a>
+            <a class="nav__link" href="#">Flights</a>
+            <a class="nav__link" href="#">Bundles</a>
+            <a class="nav__link" href="#">Activities</a>
+          </nav>
+
+          <div class="topbar__actions">
+            <a class="signin" href="#">Sign In</a>
+            <a class="account-btn" href="#">Create Account</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="search-strip" aria-label="Search controls">
+          <div class="field">
+            <span class="field__label">Destination</span>
+            <span class="field__value">
+              <img src="./assets/Icon-3.svg" alt="" class="field__value-icon" />
+              Bali, Indonesia
+            </span>
+          </div>
+          <div class="field">
+            <span class="field__label">Dates</span>
+            <span class="field__value">
+              <img src="./assets/Icon-5.svg" alt="" class="field__value-icon" />
+              Oct 12 - Oct 19, 2024
+            </span>
+          </div>
+          <div class="field">
+            <span class="field__label">Travelers</span>
+            <span class="field__value">
+              <img src="./assets/Icon-2.svg" alt="" class="field__value-icon" />
+              2 Adults, 1 Room
+            </span>
+          </div>
+          <button class="update-btn" type="button">Update Search</button>
+        </section>
+
+        <div class="content">
+          <div class="filters-column">
+            <aside class="filters">
+            <div class="filters__header">
+              <img src="./assets/Icon-4.svg" alt="" class="filters__icon" />
+              <h2>Filters</h2>
+            </div>
+            <div class="filter-group">
+              <h3>Price Range</h3>
+              <div class="slider-line"></div>
+              <div class="range-row"><span>$0</span><span>$1000+</span></div>
+            </div>
+            <div class="filter-group">
+              <h3>Property Type</h3>
+              <div class="checkbox-list">
+                <label><input type="checkbox" /> Hotels</label>
+                <label><input type="checkbox" /> Resorts</label>
+                <label><input type="checkbox" /> Apartments</label>
+                <label><input type="checkbox" /> Villas</label>
+              </div>
+            </div>
+            <div class="filter-group">
+              <h3>Star Rating</h3>
+              <div class="checkbox-list">
+                <label><input type="checkbox" /> ★★★★★</label>
+                <label><input type="checkbox" /> ★★★★☆</label>
+                <label><input type="checkbox" /> ★★★☆☆</label>
+              </div>
+            </div>
+            <div class="filter-group">
+              <h3>Facilities</h3>
+              <div class="checkbox-list">
+                <label><input type="checkbox" /> Free Wi-Fi</label>
+                <label><input type="checkbox" /> Swimming Pool</label>
+                <label><input type="checkbox" /> Fitness Center</label>
+                <label><input type="checkbox" /> Spa</label>
+                <label><input type="checkbox" /> Parking</label>
+                <label><input type="checkbox" /> Pet Friendly</label>
+              </div>
+            </div>
+            <div class="filter-group">
+              <h3>Review Score</h3>
+              <div class="checkbox-list">
+                <label><input type="checkbox" /> Superb 9+</label>
+                <label><input type="checkbox" /> Very Good 8+</label>
+                <label><input type="checkbox" /> Good 7+</label>
+              </div>
+            </div>
+            <div class="filter-group">
+              <h3>Neighborhood</h3>
+              <div class="checkbox-list">
+                <label><input type="checkbox" /> Patong</label>
+                <label><input type="checkbox" /> Karon</label>
+                <label><input type="checkbox" /> Kata</label>
+                <label><input type="checkbox" /> Kamala</label>
+              </div>
+            </div>
+            <div class="filter-group">
+              <h3>Bed Type</h3>
+              <div class="checkbox-list">
+                <label><input type="checkbox" /> Single</label>
+                <label><input type="checkbox" /> Double</label>
+                <label><input type="checkbox" /> King</label>
+              </div>
+            </div>
+
+            </aside>
+
+            <button class="map-btn" type="button">
+              <img src="./assets/Map CTA.svg" alt="" />
+            </button>
+          </div>
+
+          <section class="results" aria-label="Hotel results">
+            <div class="results__head">
+              <div>
+                <h1>245 properties in Bali</h1>
+                <p>Find the perfect stay, from flash deals to beachfront escapes.</p>
+              </div>
+              <div class="sort-by">Sort by: <strong>Recommended</strong> <span aria-hidden="true">⌄</span></div>
+            </div>
+
+            <article class="deal-card">
+              <div class="deal-card__header">
+                <div class="deal-card__title">Flash Deals for You</div>
+                <div class="deal-card__timer"><span>Ends in:</span><div class="deal-card__countdown">08 : 45 : 12</div></div>
+              </div>
+              <div class="deal-card__list">
+                <div class="deal-row">
+                  <div class="deal-row__media">
+                    <a href="./grand-azure-resort%20(4).html" aria-label="Open Mandala Sky Luxury Villas">
+                      <img src="./assets/1.svg" alt="Mandala Sky Luxury Villas" />
+                    </a>
+                    <span class="deal-row__badge">60% OFF</span>
+                  </div>
+                  <div class="deal-row__info">
+                    <h4>Mandala Sky Luxury Villas <span class="deal-stars">★★★★★</span></h4>
+                    <p>Uluwatu, Bali · Cliff-top view</p>
+                  </div>
+                  <div class="deal-row__price">
+                    <small>$1,200</small>
+                    <strong>$480<span>/night</span></strong>
+                    <a class="deal-row__btn" href="./grand-azure-resort%20(4).html">Claim</a>
+                  </div>
+                </div>
+                <div class="deal-row">
+                  <div class="deal-row__media">
+                    <a href="./grand-azure-resort%20(4).html" aria-label="Open Emerald Jungle Retreat">
+                      <img src="./assets/2.svg" alt="Emerald Jungle Retreat" />
+                    </a>
+                    <span class="deal-row__badge">45% OFF</span>
+                  </div>
+                  <div class="deal-row__info">
+                    <h4>Emerald Jungle Retreat <span class="deal-stars">★★★★</span></h4>
+                    <p>Ubud, Bali · Private Sanctuary</p>
+                  </div>
+                  <div class="deal-row__price">
+                    <small>$450</small>
+                    <strong>$247<span>/night</span></strong>
+                    <a class="deal-row__btn" href="./grand-azure-resort%20(4).html">Claim</a>
+                  </div>
+                </div>
+                <div class="deal-row">
+                  <div class="deal-row__media">
+                    <a href="./grand-azure-resort%20(4).html" aria-label="Open Seminyak Shores Club">
+                      <img src="./assets/3.svg" alt="Seminyak Shores Club" />
+                    </a>
+                    <span class="deal-row__badge">35% OFF</span>
+                  </div>
+                  <div class="deal-row__info">
+                    <h4>Seminyak Shores Club <span class="deal-stars">★★★★★</span></h4>
+                    <p>Seminyak, Bali · Beachfront Bliss</p>
+                  </div>
+                  <div class="deal-row__price">
+                    <small>$680</small>
+                    <strong>$442<span>/night</span></strong>
+                    <a class="deal-row__btn" href="./grand-azure-resort%20(4).html">Claim</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="listing-card listing-card--top">
+              <a href="./grand-azure-resort%20(4).html" aria-label="Open The Azure Serenity Resort">
+                <img src="./assets/4.svg" alt="The Azure Serenity Resort" />
+              </a>
+              <span class="listing-badge">Top Choice</span>
+              <div class="listing-card__main">
+                <div class="listing-card__header">
+                  <div>
+                    <h3>The Azure Serenity Resort <span class="stars">★★★★★</span></h3>
+                    <p class="listing-card__meta">Ubud, Bali · 2.5 km from center</p>
+                  </div>
+                  <div class="rating-box">
+                    <strong>8.9 Excellent</strong>
+                    <span>1,240 reviews</span>
+                  </div>
+                </div>
+                <div class="tag-row">
+                  <span>Free Wi-Fi</span><span>Pool</span><span>Breakfast</span>
+                </div>
+                <div class="listing-card__footer">
+                  <p>Only 2 rooms left at this price!</p>
+                  <div class="price-cta">
+                    <div class="price-line"><em>$320</em><strong>$284</strong><span>/night</span></div>
+                    <a class="price-cta__btn" href="./grand-azure-resort%20(4).html">Book Now</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="listing-card">
+              <a href="./grand-azure-resort%20(4).html" aria-label="Open Lumina Beach Villas">
+                <img src="./assets/5.svg" alt="Lumina Beach Villas" />
+              </a>
+              <div class="listing-card__main">
+                <div class="listing-card__header">
+                  <div>
+                    <h3>Lumina Beach Villas <span class="stars">★★★★</span></h3>
+                    <p class="listing-card__meta">Seminyak, Bali · Beachfront</p>
+                  </div>
+                  <div class="rating-box">
+                    <strong>9.2 Exceptional</strong>
+                    <span>856 reviews</span>
+                  </div>
+                </div>
+                <div class="tag-row">
+                  <span>Private Beach</span><span>Spa</span>
+                </div>
+                <div class="listing-card__footer">
+                  <p>Free cancellation before Oct 10</p>
+                  <div class="price-cta">
+                    <div class="price-line"><strong>$415</strong><span>/night</span></div>
+                    <a class="price-cta__btn" href="./grand-azure-resort%20(4).html">Book Now</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="listing-card">
+              <a href="./grand-azure-resort%20(4).html" aria-label="Open The Palms Sanctuary">
+                <img src="./assets/6.svg" alt="The Palms Sanctuary" />
+              </a>
+              <div class="listing-card__main">
+                <div class="listing-card__header">
+                  <div>
+                    <h3>The Palms Sanctuary <span class="stars">★★★★</span></h3>
+                    <p class="listing-card__meta">Nusa Dua, Bali · 0.8 km from beach</p>
+                  </div>
+                  <div class="rating-box">
+                    <strong>8.4 Great</strong>
+                    <span>2,102 reviews</span>
+                  </div>
+                </div>
+                <div class="tag-row">
+                  <span>Airport Shuttle</span><span>Gym</span>
+                </div>
+                <div class="listing-card__footer">
+                  <p>Breakfast + Dinner deal available</p>
+                  <div class="price-cta">
+                    <div class="price-line"><strong>$189</strong><span>/night</span></div>
+                    <a class="price-cta__btn" href="./grand-azure-resort%20(4).html">Book Now</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <div class="pagination">
+              <button type="button">‹</button>
+              <button type="button" class="is-active">1</button>
+              <button type="button">2</button>
+              <button type="button">3</button>
+              <span>...</span>
+              <button type="button">12</button>
+              <button type="button">›</button>
+            </div>
+          </section>
+        </div>
+      </main>
+<br><br><br><br><br><br><br><br><br><br><br><br><br>
+      <footer class="footer">
+        <div class="footer__inner">
+          <div class="footer__brand">
+            <div class="footer__brandText">T-Goda</div>
+            <p class="footer__about">
+              Making world travel accessible, affordable, and delightful for everyone since 2024. Your journey starts here.
+            </p>
+            <div class="footer__social" aria-label="Social links">
+              <a class="icon-btn" href="#" aria-label="Facebook">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                  <path fill="currentColor" d="M13 22v-8h3l1-4h-4V7.5C13 6.7 13.3 6 14.5 6H18V2h-3.5C11.4 2 10 3.9 10 7.2V10H7v4h3v8h3Z" />
+                </svg>
+              </a>
+              <a class="icon-btn" href="#" aria-label="Instagram">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                  <path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm-5 3.5A4.5 4.5 0 1 1 7.5 12A4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12A2.5 2.5 0 0 0 12 9.5ZM17.8 6.7a1 1 0 1 1-1 1a1 1 0 0 1 1-1Z" />
+                </svg>
+              </a>
+
+              <a class="icon-btn" href="#" aria-label="Twitter">
+                <svg viewBox="0 0 24 24" width="18" height="18">
+                  <path fill="currentColor" d="M20.9 7.5c.01.2.01.4.01.6 0 6.2-4.7 10.6-10.6 10.6-2.1 0-4-.6-5.6-1.6.3 0 .6.1 1 .1 1.7 0 3.2-.6 4.4-1.6-1.6 0-3-1.1-3.5-2.6.2 0 .4.1.7.1.3 0 .6 0 .9-.1-1.7-.3-3-1.8-3-3.6v-.1c.5.3 1.1.5 1.7.5-1-.7-1.6-1.8-1.6-3.1 0-.7.2-1.3.5-1.8 1.8 2.2 4.5 3.6 7.5 3.8-.1-.3-.1-.6-.1-.9 0-2.1 1.7-3.9 3.9-3.9 1.1 0 2.1.5 2.8 1.2.9-.2 1.7-.5 2.4-.9-.3.9-.9 1.6-1.7 2.1.8-.1 1.5-.3 2.2-.6-.5.8-1.1 1.5-1.8 2.1Z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer__cols">
+            <div class="footer__col">
+              <div class="footer__colTitle">Company</div>
+              <a class="footer__link" href="#">About Us</a>
+              <a class="footer__link" href="#">Careers</a>
+            </div>
+            <div class="footer__col">
+              <div class="footer__colTitle">Support</div>
+              <a class="footer__link" href="#">Support</a>
+              <a class="footer__link" href="#">Mobile App</a>
+            </div>
+            <div class="footer__col">
+              <div class="footer__colTitle">Legal</div>
+              <a class="footer__link" href="#">Privacy Policy</a>
+              <a class="footer__link" href="#">Terms of Service</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

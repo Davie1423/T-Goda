@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Azure Resort & Spa - T-Goda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  color: #111827;
+  background: #fff;
+  line-height: 1.5;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ── NAVBAR ── */
+.navbar {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding: 0 24px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  gap: 32px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  font-size: 30px;
+  font-weight: 800;
+  color: #2563eb;
+  letter-spacing: 0;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+.logo:hover { transform: translateY(-1px); opacity: 0.92; }
+
+.nav-menu {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  flex: 1;
+}
+.nav-menu a {
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+  transition: color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.nav-menu .active {
+  color: #1d4ed8;
+  border-bottom: 2px solid #1d4ed8;
+  padding-bottom: 2px;
+}
+.nav-menu a:hover {
+  color: #1d4ed8;
+  border-bottom: 2px solid #bfdbfe;
+  padding-bottom: 2px;
+  transform: translateY(-1px);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.btn-signin {
+  background: none; border: none; cursor: pointer;
+  font-size: 14px; font-weight: 500; color: #111827;
+  padding: 8px 12px;
+  transition: color 160ms ease, transform 160ms ease;
+}
+.btn-signin:hover { color: #1d4ed8; transform: translateY(-1px); }
+.btn-create-account {
+  background: #1d4ed8; color: #fff;
+  border: none; border-radius: 8px;
+  padding: 9px 18px; font-size: 14px;
+  font-weight: 600; cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+.btn-create-account:hover {
+  background: #1e40af;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(29, 78, 216, 0.2);
+}
+
+/* ── PAGE WRAPPER ── */
+.page { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+/* ── BREADCRUMB ── */
+.breadcrumb {
+  display: flex; align-items: center; gap: 4px;
+  padding: 16px 0 10px;
+  font-size: 13px; color: #6b7280;
+}
+.breadcrumb a { color: #6b7280; }
+.breadcrumb a:hover { color: #1d4ed8; }
+.breadcrumb .sep { color: #9ca3af; margin: 0 2px; }
+.breadcrumb .curr { color: #111827; font-weight: 500; }
+
+/* ── HOTEL TITLE ROW ── */
+.hotel-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.stars-row {
+  display: flex; align-items: center; gap: 6px;
+  margin-bottom: 4px;
+}
+.stars { color: #f59e0b; font-size: 15px; letter-spacing: 1px; }
+.badge-resort {
+  background: #1d4ed8; color: #fff;
+  font-size: 9px; font-weight: 800; letter-spacing: 1.2px;
+  padding: 2px 7px; border-radius: 3px;
+}
+.hotel-name {
+  font-size: 22px; font-weight: 700; color: #111827;
+  margin-bottom: 4px;
+}
+.hotel-addr {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 13px; color: #6b7280;
+}
+.hotel-addr .pin { font-size: 13px; }
+.hotel-addr .map-link { color: #1d4ed8; font-weight: 500; margin-left: 6px; }
+.hotel-addr .map-link:hover { text-decoration: underline; }
+
+.hotel-actions {
+  display: flex; gap: 8px; align-items: center;
+  flex-shrink: 0;
+}
+.btn-outline {
+  display: flex; align-items: center; gap: 5px;
+  background: #fff; border: 1px solid #d1d5db;
+  border-radius: 8px; padding: 8px 14px;
+  font-size: 13px; font-weight: 500; color: #374151;
+  cursor: pointer; white-space: nowrap;
+}
+.btn-outline:hover { border-color: #9ca3af; }
+.btn-book {
+  background: #b91c1c; color: #fff;
+  border: none; border-radius: 8px;
+  padding: 9px 20px; font-size: 14px;
+  font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.btn-book:hover { background: #991b1b; }
+
+/* ── PHOTO GRID ── */
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 190px 190px;
+  gap: 3px;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+.photo-grid .p0 { grid-column: 1; grid-row: 1 / 3; }
+.photo-grid .p1 { grid-column: 2; grid-row: 1; }
+.photo-grid .p2 { grid-column: 3; grid-row: 1; }
+.photo-grid .p3 { grid-column: 2; grid-row: 2; }
+.photo-grid .p4 { grid-column: 3; grid-row: 2; }
+
+/* placeholder style */
+.photo-placeholder {
+  width: 100%; height: 100%;
+  background: #e5e7eb;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 6px;
+  position: relative;
+}
+.photo-placeholder svg {
+  width: 28px; height: 28px;
+  stroke: #9ca3af; fill: none; stroke-width: 1.5;
+}
+.photo-placeholder .ph-label {
+  font-size: 11px; color: #9ca3af; font-weight: 500;
+  text-align: center; padding: 0 8px;
+  line-height: 1.4;
+}
+
+.photo-count-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.42);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.photo-count-overlay span {
+  color: #fff; font-size: 16px; font-weight: 600;
+}
+
+/* ── CONTENT GRID ── */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+/* ── OVERVIEW ── */
+.section-title {
+  font-size: 16px; font-weight: 700; color: #111827;
+  margin-bottom: 8px;
+}
+.overview-text {
+  font-size: 13.5px; color: #4b5563; line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+/* ── AMENITIES ── */
+.amenities-title {
+  font-size: 14px; font-weight: 700; color: #111827;
+  margin-bottom: 14px;
+}
+.amenities-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px 0;
+  margin-bottom: 12px;
+}
+.amenity {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13px; color: #111827;
+}
+.amenity svg, .amenity .ico { flex-shrink: 0; }
+.see-all-link {
+  display: inline-flex; align-items: center; gap: 3px;
+  color: #1d4ed8; font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.see-all-link:hover { text-decoration: underline; }
+
+/* ── SIDEBAR ── */
+.rating-card {
+  border: 1px solid #e5e7eb; border-radius: 12px;
+  padding: 18px; margin-bottom: 12px;
+}
+.rating-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 14px;
+}
+.rating-word { font-size: 15px; font-weight: 700; }
+.rating-count { font-size: 12px; color: #6b7280; }
+.rating-badge {
+  background: #1d4ed8; color: #fff;
+  font-size: 19px; font-weight: 800;
+  padding: 7px 11px; border-radius: 8px;
+  line-height: 1;
+}
+.rating-rows { display: flex; flex-direction: column; gap: 9px; }
+.r-row { display: flex; align-items: center; gap: 8px; }
+.r-label { font-size: 13px; color: #374151; width: 82px; flex-shrink: 0; }
+.r-bar { flex: 1; height: 5px; background: #e5e7eb; border-radius: 3px; overflow: hidden; }
+.r-bar-fill { height: 100%; background: #1d4ed8; border-radius: 3px; }
+.r-val { font-size: 13px; font-weight: 600; width: 24px; text-align: right; }
+
+.map-card {
+  border: 1px solid #e5e7eb; border-radius: 12px;
+  overflow: hidden;
+}
+.map-img-area {
+  height: 148px;
+  background: #c7e2f0;
+  position: relative;
+  overflow: hidden;
+}
+.map-img-area::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 120px 60px at 60% 55%, #a8d5a2 0%, transparent 100%),
+    radial-gradient(ellipse 80px 40px at 55% 50%, #92c78c 0%, transparent 100%);
+}
+.map-img-area::after {
+  content: '';
+  position: absolute;
+  top: 12px; left: 12px; right: 12px; bottom: 12px;
+  background:
+    linear-gradient(90deg, #b5d8e8 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(#b5d8e8 1px, transparent 1px) 0 0 / 20px 20px;
+  opacity: 0.4;
+}
+.map-pin-dot {
+  position: absolute;
+  top: 50%; left: 58%;
+  transform: translate(-50%, -100%);
+  z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+}
+.map-pin-dot .pin-circle {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #dc2626; border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.map-pin-dot .pin-tail {
+  width: 2px; height: 8px; background: #dc2626;
+}
+.map-pin-dot2 {
+  position: absolute;
+  top: 38%; left: 30%;
+  transform: translate(-50%, -100%);
+  z-index: 2;
+  display: flex; flex-direction: column; align-items: center;
+}
+.map-pin-dot2 .pin-circle2 {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #dc2626; border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.map-pin-dot2 .pin-tail2 {
+  width: 2px; height: 6px; background: #dc2626;
+}
+.map-info-area { padding: 12px 14px; }
+.map-near { font-size: 13px; font-weight: 600; color: #111827; }
+.map-walk { font-size: 12px; color: #6b7280; margin-top: 3px; }
+
+/* ── ROOMS ── */
+.rooms-section { margin-bottom: 36px; }
+.rooms-section-title {
+  font-size: 18px; font-weight: 700; color: #111827;
+  margin-bottom: 14px;
+}
+.rooms-table {
+  border: 1px solid #e5e7eb; border-radius: 12px;
+  overflow: hidden;
+}
+.rooms-table-header {
+  display: grid;
+  grid-template-columns: 220px 100px 140px 1fr;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 11px 18px;
+  font-size: 12px; font-weight: 600; color: #6b7280;
+  text-transform: uppercase; letter-spacing: 0.4px;
+}
+.room-row {
+  display: grid;
+  grid-template-columns: 220px 100px 140px 1fr;
+  padding: 18px 18px;
+  border-bottom: 1px solid #e5e7eb;
+  align-items: start;
+  position: relative;
+}
+.room-row:last-child { border-bottom: none; }
+.room-row.featured {
+  border-left: 3px solid #1d4ed8;
+  padding-left: 15px;
+}
+.room-type-name {
+  font-size: 13.5px; font-weight: 700; color: #111827;
+  margin-bottom: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.badge-limited {
+  display: inline-block;
+  background: #b91c1c; color: #fff;
+  font-size: 8.5px; font-weight: 800; letter-spacing: 0.8px;
+  padding: 2px 6px; border-radius: 3px;
+  white-space: nowrap;
+}
+.room-specs {
+  font-size: 12px; color: #6b7280; line-height: 1.6;
+  margin-bottom: 5px;
+}
+.room-detail-link {
+  color: #1d4ed8; font-size: 12px; font-weight: 500;
+  display: inline-flex; align-items: center; gap: 3px;
+}
+.room-detail-link:hover { text-decoration: underline; }
+.info-icon { font-size: 12px; }
+.sleeps-col {
+  display: flex; align-items: center; gap: 2px; flex-wrap: wrap;
+  padding-top: 2px;
+}
+.person-svg {
+  fill: #9ca3af;
+  width: 16px; height: 16px;
+}
+.price-col { padding-top: 0; }
+.price-orig {
+  font-size: 12px; color: #9ca3af;
+  text-decoration: line-through;
+  margin-bottom: 1px;
+}
+.price-now {
+  font-size: 22px; font-weight: 800; color: #111827;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.price-incl { font-size: 11.5px; color: #6b7280; }
+.options-col-inner {
+  display: flex; align-items: flex-start;
+  gap: 14px;
+}
+.options-list { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+.opt-tag {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 12.5px; color: #15803d; font-weight: 500;
+}
+.opt-tag .chk { color: #16a34a; font-size: 13px; }
+.rooms-left-warn {
+  font-size: 12px; color: #b91c1c; font-weight: 600;
+  margin-top: 2px;
+}
+.btn-select-red {
+  background: #b91c1c; color: #fff;
+  border: none; border-radius: 8px;
+  padding: 10px 18px; font-size: 13px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  align-self: center;
+}
+.btn-select-red:hover { background: #991b1b; }
+.btn-select-blue {
+  background: #1d4ed8; color: #fff;
+  border: none; border-radius: 8px;
+  padding: 10px 18px; font-size: 13px; font-weight: 600;
+  cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  align-self: center;
+}
+.btn-select-blue:hover { background: #1e40af; }
+
+/* ── REVIEWS ── */
+.reviews-section { margin-bottom: 48px; }
+.reviews-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 18px;
+}
+.reviews-title { font-size: 18px; font-weight: 700; }
+.read-all-link { color: #1d4ed8; font-size: 13px; font-weight: 500; }
+.read-all-link:hover { text-decoration: underline; }
+.reviews-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px;
+}
+.review-card {
+  border: 1px solid #e5e7eb; border-radius: 12px;
+  padding: 16px;
+}
+.rev-top {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px;
+}
+.rev-stars { color: #f59e0b; font-size: 13px; letter-spacing: 1px; }
+.rev-stars .empty { color: #d1d5db; }
+.rev-date { font-size: 12px; color: #6b7280; }
+.rev-text {
+  font-size: 13px; color: #374151; line-height: 1.65;
+  font-style: italic; margin-bottom: 14px;
+}
+.rev-footer { display: flex; align-items: center; gap: 10px; }
+.rev-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #fff; flex-shrink: 0;
+}
+.av-sm { background: #6366f1; }
+.av-jw { background: #f59e0b; }
+.av-ak { background: #8b5cf6; }
+.rev-name { font-size: 13px; font-weight: 600; }
+.rev-country { font-size: 12px; color: #6b7280; }
+
+/* ── FOOTER ── */
+.site-footer {
+  background: #fff; border-top: 1px solid #e5e7eb;
+  padding: 40px 0 0;
+}
+.footer-inner {
+  max-width: 960px; margin: 0 auto; padding: 0 16px 32px;
+  display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 24px;
+}
+.footer-logo {
+  font-size: 20px; font-weight: 700; color: #1d4ed8;
+  letter-spacing: -0.5px; margin-bottom: 10px;
+}
+.footer-logo span { color: #111827; }
+.footer-desc { font-size: 13px; color: #6b7280; line-height: 1.65; }
+.footer-col h5 {
+  font-size: 13px; font-weight: 700; color: #111827;
+  margin-bottom: 12px;
+}
+.footer-col a {
+  display: block; font-size: 13px; color: #6b7280;
+  margin-bottom: 8px;
+}
+.footer-col a:hover { color: #1d4ed8; }
+.footer-bottom {
+  border-top: 1px solid #e5e7eb;
+  max-width: 960px; margin: 0 auto;
+  padding: 16px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-copy { font-size: 12px; color: #9ca3af; }
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 30px; height: 30px;
+  border: 1px solid #e5e7eb; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  color: #6b7280; font-size: 13px; font-weight: 700;
+  cursor: pointer; text-decoration: none;
+}
+.social-btn:hover { border-color: #6b7280; }
+
+/* ── DIVIDER ── */
+.divider { border: none; border-top: 1px solid #e5e7eb; margin: 0 0 28px; }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav class="navbar">
+  <a class="logo" href="./index.html">T-Goda</a>
+  <ul class="nav-menu">
+    <li><a href="#" class="active">Hotels</a></li>
+    <li><a href="#">Flights</a></li>
+    <li><a href="#">Bundles</a></li>
+    <li><a href="#">Activities</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-signin">Sign In</button>
+    <button class="btn-create-account">Create Account</button>
+  </div>
+</nav>
+
+<!-- ─── PAGE ─── -->
+<div class="page">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="#">Home</a>
+    <span class="sep">›</span>
+    <a href="#">Greece</a>
+    <span class="sep">›</span>
+    <a href="#">Crete Hotels</a>
+    <span class="sep">›</span>
+    <span class="curr">Grand Azure Resort &amp; Spa</span>
+  </div>
+
+  <!-- HOTEL TITLE ROW -->
+  <div class="hotel-title-row">
+    <div class="hotel-left">
+      <div class="stars-row">
+        <span class="stars">★★★★★</span>
+        <span class="badge-resort">RESORT</span>
+      </div>
+      <div class="hotel-name">Grand Azure Resort &amp; Spa, Elounda</div>
+      <div class="hotel-addr">
+        <span class="pin">📍</span>
+        <span>Elounda Bay, Crete, 72053, Greece</span>
+        <a href="#" class="map-link">Show on map</a>
+      </div>
+    </div>
+    <div class="hotel-actions">
+      <button class="btn-outline">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Share
+      </button>
+      <button class="btn-outline">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Save
+      </button>
+      <button class="btn-book">Book Now</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PHOTO GRID — ใส่รูปภาพโรงแรม 5 รูป
+       แต่ละช่องมี comment บอกว่าควรใส่รูปอะไร
+       วิธีใส่รูป: เปลี่ยน src="YOUR_IMAGE_URL_HERE" ใน <img> tag
+       แนะนำขนาด: ใช้ภาพแนวนอน อัตราส่วน 16:9 หรือ 4:3
+  ============================================================= -->
+  <div class="photo-grid">
+
+    <!-- รูปที่ 1 — รูปหลัก (ใหญ่ซ้าย) : แนะนำ ภาพภายนอกโรงแรม หรือ สระว่ายน้ำ
+         ขนาดแนะนำ: 900x760px (สูงกว่ารูปอื่น เพราะครอบ 2 แถว)
+         วิธีใส่: แทนที่ <div class="photo-placeholder"> ด้วย <img src="URL_รูป" alt="คำอธิบาย" style="width:100%;height:100%;object-fit:cover;display:block;"> -->
+    <div class="photo-wrap p0">
+      <img src="immage/hotel1.png" alt="Hotel Photo 1" style="width:100%;height:100%;object-fit:cover;display:block;">
+    </div>
+
+    <!-- รูปที่ 2 — บนกลาง : แนะนำ ห้องพัก หรือ วิวทะเล
+         ขนาดแนะนำ: 600x380px
+         วิธีใส่: แทนที่ <div class="photo-placeholder"> ด้วย <img src="URL_รูป" alt="คำอธิบาย" style="width:100%;height:100%;object-fit:cover;display:block;"> -->
+    <div class="photo-wrap p1">
+      <img src="immage/hotel2.png" alt="Hotel Photo 2" style="width:100%;height:100%;object-fit:cover;display:block;">
+    </div>
+
+    <!-- รูปที่ 3 — บนขวา : แนะนำ ห้องอาหาร หรือ วิวทิวทัศน์
+         ขนาดแนะนำ: 600x380px
+         วิธีใส่: แทนที่ <div class="photo-placeholder"> ด้วย <img src="URL_รูป" alt="คำอธิบาย" style="width:100%;height:100%;object-fit:cover;display:block;"> -->
+    <div class="photo-wrap p2">
+      <img src="immage/hotel3.png" alt="Hotel Photo 3" style="width:100%;height:100%;object-fit:cover;display:block;">
+    </div>
+
+    <!-- รูปที่ 4 — ล่างกลาง : แนะนำ โซฟา/เฟอร์นิเจอร์ หรือ ห้องนั่งเล่น
+         ขนาดแนะนำ: 600x380px
+         วิธีใส่: แทนที่ <div class="photo-placeholder"> ด้วย <img src="URL_รูป" alt="คำอธิบาย" style="width:100%;height:100%;object-fit:cover;display:block;"> -->
+    <div class="photo-wrap p3">
+      <img src="immage/hotel4.png" alt="Hotel Photo 4" style="width:100%;height:100%;object-fit:cover;display:block;">
+    </div>
+
+    <!-- รูปที่ 5 — ล่างขวา (มี overlay "+124 photos") : แนะนำ สปา หรือ สิ่งอำนวยความสะดวก
+         ขนาดแนะนำ: 600x380px
+         วิธีใส่: แทนที่ <div class="photo-placeholder"> ด้วย <img src="URL_รูป" alt="คำอธิบาย" style="width:100%;height:100%;object-fit:cover;display:block;">
+         หมายเหตุ: overlay "+124 photos" จะทับรูปโดยอัตโนมัติ ไม่ต้องแก้ไขส่วนนั้น -->
+    <div class="photo-wrap p4" style="position:relative;">
+      <img src="immage/hotel5.png" alt="Hotel Photo 5" style="width:100%;height:100%;object-fit:cover;display:block;">
+      <div class="photo-count-overlay"><span>+124 photos</span></div>
+    </div>
+
+  </div>
+  <!-- ============================================================
+       จบส่วน PHOTO GRID
+  ============================================================= -->
+
+  <!-- CONTENT GRID -->
+  <div class="content-grid">
+
+    <!-- LEFT -->
+    <div>
+      <div class="section-title">Overview</div>
+      <p class="overview-text">
+        Experience unparalleled luxury at the Grand Azure Resort &amp; Spa, nestled on the pristine shores of Elounda Bay. This architectural masterpiece blends traditional Cretan charm with ultra-modern design, offering guests breathtaking panoramic views of the Mediterranean. Whether you're seeking a romantic getaway or a rejuvenation retreat, our world-class amenities and personalized service ensure a stay that transcends the ordinary.
+      </p>
+
+      <div class="amenities-title">Popular Amenities</div>
+      <div class="amenities-grid">
+        <div class="amenity">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.8"><path d="M2 12h20M2 12c0 5.52 4.48 10 10 10s10-4.48 10-10"/><path d="M6 12V8a6 6 0 0 1 12 0v4"/></svg>
+          3 Outdoor Pools
+        </div>
+        <div class="amenity">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.8"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/></svg>
+          Full-service Spa
+        </div>
+        <div class="amenity">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.8"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+          5 Restaurants
+        </div>
+        <div class="amenity">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.8"><polyline points="6 9 12 15 18 9"/></svg>
+          Gym &amp; Fitness
+        </div>
+        <div class="amenity">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.8"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="#374151"/></svg>
+          Free High-speed Wi-Fi
+        </div>
+        <div class="amenity">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="1.8"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 6.9 8 11.7z"/></svg>
+          Private Beach
+        </div>
+      </div>
+      <a href="#" class="see-all-link">See all 45 amenities ∨</a>
+    </div>
+
+    <!-- RIGHT SIDEBAR -->
+    <div>
+      <!-- Rating Card -->
+      <div class="rating-card">
+        <div class="rating-header">
+          <div>
+            <div class="rating-word">Excellent</div>
+            <div class="rating-count">1,248 verified reviews</div>
+          </div>
+          <div class="rating-badge">9.2</div>
+        </div>
+        <div class="rating-rows">
+          <div class="r-row">
+            <div class="r-label">Cleanliness</div>
+            <div class="r-bar"><div class="r-bar-fill" style="width:95%"></div></div>
+            <div class="r-val">9.5</div>
+          </div>
+          <div class="r-row">
+            <div class="r-label">Service</div>
+            <div class="r-bar"><div class="r-bar-fill" style="width:92%"></div></div>
+            <div class="r-val">9.2</div>
+          </div>
+          <div class="r-row">
+            <div class="r-label">Location</div>
+            <div class="r-bar"><div class="r-bar-fill" style="width:89%"></div></div>
+            <div class="r-val">8.9</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Card -->
+      <div class="map-card">
+        <div style="height:148px; overflow:hidden;">
+          <img src="immage/map.png" alt="Map" style="width:100%; height:100%; object-fit:cover; display:block;">
+        </div>
+        <div class="map-info-area">
+          <div class="map-near">Near Spinalonga Island</div>
+          <div class="map-walk">15 min walk to city center</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end content-grid -->
+
+  <hr class="divider">
+
+  <!-- ─── ROOM SELECTION ─── -->
+  <div class="rooms-section">
+    <div class="rooms-section-title">Select Your Room</div>
+    <div class="rooms-table">
+      <div class="rooms-table-header">
+        <div>Room Type</div>
+        <div>Sleeps</div>
+        <div>Today's Price</div>
+        <div>Options</div>
+      </div>
+
+      <!-- Room 1 -->
+      <div class="room-row featured">
+        <div>
+          <div class="room-type-name">
+            Presidential Sea Front Suite
+            <span class="badge-limited">LIMITED TIME OFFER</span>
+          </div>
+          <div class="room-specs">85m² • Panoramic Sea View • Infinity Pool Access</div>
+          <a href="#" class="room-detail-link"><span class="info-icon">ℹ</span> Room details</a>
+        </div>
+        <div class="sleeps-col">
+          <svg class="person-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg class="person-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg class="person-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg class="person-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div class="price-col">
+          <div class="price-orig">$1,295</div>
+          <div class="price-now">$862</div>
+          <div class="price-incl">Includes taxes &amp; fees</div>
+        </div>
+        <div class="options-col-inner">
+          <div class="options-list">
+            <div class="opt-tag"><span class="chk">✓</span> Free Airport Transfer</div>
+            <div class="opt-tag"><span class="chk">✓</span> All-Inclusive Premium</div>
+            <div class="rooms-left-warn">Only 1 room left!</div>
+          </div>
+          <button class="btn-select-red">Select</button>
+        </div>
+      </div>
+
+      <!-- Room 2 -->
+      <div class="room-row">
+        <div>
+          <div class="room-type-name">Deluxe Garden View Room</div>
+          <div class="room-specs">32m² • Balcony • Garden View • 1 King Bed</div>
+          <a href="#" class="room-detail-link"><span class="info-icon">ℹ</span> Room details</a>
+        </div>
+        <div class="sleeps-col">
+          <svg class="person-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg class="person-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div class="price-col">
+          <div class="price-orig">$345</div>
+          <div class="price-now">$264</div>
+          <div class="price-incl">Includes taxes &amp; fees</div>
+        </div>
+        <div class="options-col-inner">
+          <div class="options-list">
+            <div class="opt-tag"><span class="chk">✓</span> Free Cancellation</div>
+            <div class="opt-tag"><span class="chk">✓</span> Breakfast Included</div>
+          </div>
+          <button class="btn-select-blue">Select</button>
+        </div>
+      </div>
+
+      <!-- Room 3 -->
+      <div class="room-row">
+        <div>
+          <div class="room-type-name">Junior Suite with Private Pool</div>
+          <div class="room-specs">45m² • Private Pool • Sea View • King Bed</div>
+          <a href="#" class="room-detail-link"><span class="info-icon">ℹ</span> Room details</a>
+        </div>
+        <div class="sleeps-col">
+          <svg class="person-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg class="person-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          <svg class="person-svg" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div class="price-col">
+          <div class="price-orig">$626</div>
+          <div class="price-now">$445</div>
+          <div class="price-incl">Includes taxes &amp; fees</div>
+        </div>
+        <div class="options-col-inner">
+          <div class="options-list">
+            <div class="opt-tag"><span class="chk">✓</span> Free Cancellation</div>
+            <div class="opt-tag"><span class="chk">✓</span> All-Inclusive</div>
+            <div class="rooms-left-warn">Only 2 rooms left!</div>
+          </div>
+          <button class="btn-select-blue">Select</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ─── GUEST REVIEWS ─── -->
+  <div class="reviews-section">
+    <div class="reviews-header">
+      <div class="reviews-title">Guest Reviews</div>
+      <a href="#" class="read-all-link">Read all 1,248 reviews</a>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="rev-top">
+          <div class="rev-stars">★★★★★</div>
+          <div class="rev-date">May 12, 2024</div>
+        </div>
+        <p class="rev-text">"An absolute paradise. The views from the Presidential Suite are unmatched. The service was impeccable from start to finish."</p>
+        <div class="rev-footer">
+          <div class="rev-avatar av-sm">SM</div>
+          <div>
+            <div class="rev-name">Sophia Martinez</div>
+            <div class="rev-country">United Kingdom</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="rev-top">
+          <div class="rev-stars">★★★★<span class="empty">★</span></div>
+          <div class="rev-date">Apr 28, 2024</div>
+        </div>
+        <p class="rev-text">"Excellent facilities and great breakfast selection. The private beach is beautiful, though the city center is a bit of a walk."</p>
+        <div class="rev-footer">
+          <div class="rev-avatar av-jw">JW</div>
+          <div>
+            <div class="rev-name">James Wilson</div>
+            <div class="rev-country">United States</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="rev-top">
+          <div class="rev-stars">★★★★★</div>
+          <div class="rev-date">Apr 15, 2024</div>
+        </div>
+        <p class="rev-text">"The spa treatments were heavenly. Truly a five-star experience. We will definitely be coming back next summer."</p>
+        <div class="rev-footer">
+          <div class="rev-avatar av-ak">AK</div>
+          <div>
+            <div class="rev-name">Anna Kowalski</div>
+            <div class="rev-country">Germany</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .page -->
+
+<!-- ─── FOOTER ─── -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">T<span>-Goda</span></div>
+      <p class="footer-desc">Making world travel accessible, affordable, and delightful for everyone since 2024. Your journey starts here.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <a href="#">Support</a>
+      <a href="#">Mobile App</a>
+    </div>
+    <div class="footer-col">
+      <h5>Legal</h5>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2024 T-Goda Booking. All rights reserved.</div>
+    <div class="footer-socials">
+      <a href="#" class="social-btn">f</a>
+      <a href="#" class="social-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      </a>
+      <a href="#" class="social-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
